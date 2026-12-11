@@ -3,35 +3,29 @@
 using namespace std;
 
 int main(){
-  int n, k;
-  cout<<"Enter Size: ";
-  cin>>n;//5
-  cout<<"Enter k: ";
-  cin>>k;//4
-  int arr[n];//1, 2, 2, 3, 3 
-  cout<<"enter each element: ";
-  for(int i=0; i<n; i++){
-    cin>>arr[i];
-  }
+    int n, k;
+    cin >> n >> k;
 
-  map<int, int> element;
-  int count = 0;
+    int arr[n];
 
-  for(int i=0; i<n; i++){
-    element[arr[i]]++;
-  }
-
-  int prev = 0;
-  for(int i=0; i<n; i++){
-    if(element.find(k-arr[i])!=element.end() && prev!=k-arr[i]){
-      count++;
-      prev = k-arr[i];
+    for(int i = 0; i < n; i++){
+        cin >> arr[i];
     }
-  }
 
-  cout<<count;
+    map<int, int> freq;
+    long long count = 0;
 
-  return 0;
-}
-//Time taken 17 min
-//TC: o(n) & o(d) where d is unique numebr in array
+    for(int i = 0; i < n; i++){
+        int required = k - arr[i];
+
+        if(freq.find(required) != freq.end()){
+            count = count + freq[required];
+        }
+
+        freq[arr[i]]++;
+    }
+
+    cout << count;
+
+    return 0;
+}//Took help
